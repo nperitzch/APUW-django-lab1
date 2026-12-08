@@ -3,6 +3,7 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator
 
 # Create your models here.
+
 ## movies
     ## create, read, update, delete
 ## users

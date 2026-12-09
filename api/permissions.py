@@ -1,16 +1,19 @@
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import BasePermission, SAFE_METHODS
 
 
 
 ACCESS_RULES = {
     "anonymous": {
-        "movies": {"GET"}
+        "movies": {"GET"},
+        "users": {"POST", "GET"}
     },
     "user": {
-        "movies": {"GET"}
+        "movies": {"GET"},
+        "users": {"GET", "PUT", "PATCH", "DELETE"}
     },
     "admin": {
-        "movies": {"GET", "POST", "PUT", "PATCH", "DELETE"}
+        "movies": {"GET", "POST", "PUT", "PATCH", "DELETE"},
+        "users": {"GET", "POST", "PUT", "PATCH", "DELETE"}
     }
 }
 
@@ -27,3 +30,10 @@ class RoleMethodPermission(BasePermission):
         
         allowed = ACCESS_RULES[role].get(view.resource_name, set())
         return request.method in allowed
+
+class IsSelfOrAdmin(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        if request.method in SAFE_METHODS:
+            return True
+        allowed = request.user.is_staff or obj == request.user
+        return allowed

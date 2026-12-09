@@ -4,16 +4,19 @@ from rest_framework.response import Response
 
 from .models import Movie, Review
 from .serializers import MovieSerializer, ReviewSerializer
+from .permissions import RoleMethodPermission
+
 
 class MovieListCreate(generics.ListCreateAPIView):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
-    
-    def delete(self, request, *args, **kwargs):
-        Movie.objects.all().delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+    permission_classes = [RoleMethodPermission]
+    resource_name = "movies"
+
 
 class MovieRetrieveUpdateDestroy(generics.RetrieveUpdateDestroyAPIView):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
-    lookup_field = "pk"
+    permission_classes = [RoleMethodPermission]
+    resource_name = "movies"
+

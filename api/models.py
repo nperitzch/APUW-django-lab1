@@ -1,6 +1,6 @@
 from django.db import models
 from django.conf import settings
-from django.core.validators import MaxValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 
 # Create your models here.
 
@@ -27,7 +27,7 @@ class Review(models.Model):
 
     movie = models.ForeignKey(Movie, on_delete=models.CASCADE)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    stars = models.PositiveSmallIntegerField(validators=[MaxValueValidator(5)])
+    stars = models.PositiveSmallIntegerField(validators=[MaxValueValidator(5), MinValueValidator(1)])
     liked = models.BooleanField(default=False)
     description = models.TextField(blank=True)
     published_date = models.DateTimeField(auto_now_add=True)

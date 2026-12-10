@@ -5,15 +5,19 @@ from rest_framework.permissions import BasePermission, SAFE_METHODS
 ACCESS_RULES = {
     "anonymous": {
         "movies": {"GET"},
-        "users": {"POST", "GET"}
+        "users": {"POST", "GET"},
+        "reviews": {"GET"},
     },
     "user": {
-        "movies": {"GET"},
-        "users": {"GET", "PUT", "PATCH", "DELETE"}
+        "movies": {"GET","POST"},
+        "users": {"GET", "PUT", "PATCH", "DELETE"},
+        "reviews": {"GET", "POST", "PUT", "PATCH", "DELETE"},
+
     },
     "admin": {
         "movies": {"GET", "POST", "PUT", "PATCH", "DELETE"},
-        "users": {"GET", "POST", "PUT", "PATCH", "DELETE"}
+        "users": {"GET", "POST", "PUT", "PATCH", "DELETE"},
+        "reviews": {"GET", "POST", "PUT", "PATCH", "DELETE"},
     }
 }
 
@@ -35,5 +39,8 @@ class IsSelfOrAdmin(BasePermission):
     def has_object_permission(self, request, view, obj):
         if request.method in SAFE_METHODS:
             return True
-        allowed = request.user.is_staff or obj == request.user
+        #ako gledamo usera, obj nema polje "user"
+        #ako gledamo review, onda obj ima polje "user"
+        owner = getattr(obj, "user", obj)
+        allowed = request.user.is_staff or owner == request.user
         return allowed

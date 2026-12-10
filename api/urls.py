@@ -16,4 +16,16 @@ urlpatterns = [
         "users/<int:pk>/",
         views.UserRetrieveUpdateDestroy.as_view(), name="users-view-retrieve-update-destroy"
     ),
+    path(
+        "movies/<int:movie_pk>/reviews/",
+        views.MovieReviewList.as_view(), name="movie-review-view-create"
+    ),
+    path(
+        "users/<int:user_pk>/reviews/",
+        views.UserReviewList.as_view(), name="user-review-view"
+    ),
+    path(
+        "reviews/<int:pk>/",
+        views.ReviewRetrieveUpdateDestroy.as_view(), name="movie-review-view-retrieve-update-destory"
+    ),
 ]
